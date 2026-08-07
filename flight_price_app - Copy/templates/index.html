@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plan Your Flight Smartly</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <main role="main" id="main-card">
+
+    <!-- LANDING PAGE -->
+    <div class="landing-page" id="landing-page" 
+      style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:90vh;">
+
+      <!-- HEADING + LOGO -->
+      <div style="display:flex; align-items:center; gap:15px; margin-bottom:10px;">
+
+        <!-- LOGO -->
+        <div 
+          style="
+            width:70px; height:70px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#f7d774,#c69200);
+            display:flex; align-items:center; justify-content:center;
+            font-size:35px; cursor:pointer;
+            box-shadow:0 0 20px rgba(255,215,0,0.7);
+            transition:0.3s;
+          "
+          onmouseover="this.style.boxShadow='0 0 35px rgba(255,215,0,1)'"
+          onmouseout="this.style.boxShadow='0 0 20px rgba(255,215,0,0.7)'"
+        >
+          ✈️
+        </div>
+
+        <!-- MAIN TITLE -->
+        <h1 class="landing-title" 
+            style="font-size:55px; font-weight:900; letter-spacing:1px; margin:0;">
+          FlightVision AI
+        </h1>
+
+      </div>
+
+      <!-- SUBTITLE -->
+      <h2 style="font-size:26px; font-weight:600; margin-top:0; margin-bottom:8px; color:#ffffffcc;">
+        Choose Your Flight Smartly
+      </h2>
+
+      <!-- Underline -->
+      <div 
+        style="
+          width:240px;
+          height:5px;
+          background:linear-gradient(90deg,#f7d774,#c69200);
+          border-radius:8px;
+          margin-bottom:20px;
+        ">
+      </div>
+
+      <!-- Description -->
+      <p class="landing-description" 
+        style="
+          font-size:20px;
+          font-weight:400;
+          max-width:650px;
+          text-align:center;
+          line-height:1.6;
+          color:#ffffffd9;
+          margin-bottom:30px;
+        ">
+        Your intelligent travel partner — compare fares, uncover price insights, 
+        and plan your journey with accuracy, comfort, and confidence.
+      </p>
+
+      <button class="btn btn-primary btn-start" 
+        style="font-size:20px; padding:14px 28px;" 
+        onclick="startPrediction()">
+        Start Prediction
+      </button>
+    </div>
+
+
+
+    <!-- =====================================================
+         NEW INPUT PAGE LAYOUT (PREMIUM BOX + HORIZONTAL GRID)
+       ===================================================== -->
+    <div id="form-container" style="display:none;">
+
+      <div class="input-page-wrapper">
+        <div class="input-panel">
+
+          <h2 style="color:#1e2a44; margin-bottom:20px;">Flight Input Details</h2>
+
+          <form method="POST" action="/predict" aria-label="Flight search form">
+
+            <!-- GRID -->
+            <div class="form-grid">
+
+              <!-- FROM -->
+              <div>
+                <label for="from">From</label>
+                <select id="from" name="source_city" required>
+                  <option value="" disabled selected>Select Source</option>
+                  <option value="Bengaluru (BLR)">Bengaluru (BLR)</option>
+                  <option value="Chennai (MAA)">Chennai (MAA)</option>
+                  <option value="Hyderabad (HYD)">Hyderabad (HYD)</option>
+                  <option value="Mumbai (BOM)">Mumbai (BOM)</option>
+                  <option value="Delhi (DEL)">Delhi (DEL)</option>
+                  <option value="Kolkata (CCU)">Kolkata (CCU)</option>
+                </select>
+              </div>
+
+              <!-- TO -->
+              <div>
+                <label for="to">To</label>
+                <select id="to" name="destination_city" required>
+                  <option value="" disabled selected>Select Destination</option>
+                  <option value="Bengaluru (BLR)">Bengaluru (BLR)</option>
+                  <option value="Chennai (MAA)">Chennai (MAA)</option>
+                  <option value="Hyderabad (HYD)">Hyderabad (HYD)</option>
+                  <option value="Mumbai (BOM)">Mumbai (BOM)</option>
+                  <option value="Delhi (DEL)">Delhi (DEL)</option>
+                  <option value="Kolkata (CCU)">Kolkata (CCU)</option>
+                </select>
+              </div>
+
+              <!-- DATE -->
+              <div>
+                <label for="date">Date</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+
+              <!-- CLASS -->
+              <div>
+                <label for="class">Class</label>
+                <select id="class" name="class" required>
+                  <option value="Economy" selected>Economy</option>
+                  <option value="Business">Business</option>
+                </select>
+              </div>
+
+              <!-- AIRLINE -->
+              <div>
+                <label for="flight">Airline</label>
+                <select id="flight" name="airline" required>
+                  <option value="Vistara">Vistara</option>
+                  <option value="Air India">Air India</option>
+                  <option value="IndiGo">IndiGo</option>
+                  <option value="Air Asia">Air Asia</option>
+                  <option value="Go First">Go First</option>
+                  <option value="SpiceJet">SpiceJet</option>
+                </select>
+              </div>
+
+            </div> <!-- end grid -->
+
+
+            <!-- ROW BELOW GRID: PILLS HORIZONTAL -->
+            <div style="margin-top:25px;">
+
+              <div class="pill-container">
+                <label>Departure Time</label>
+                <div class="pill-group">
+                  <label class="pill"><input type="radio" name="departure_time" value="all" checked>All</label>
+                  <label class="pill"><input type="radio" name="departure_time" value="morning">Morning</label>
+                  <label class="pill"><input type="radio" name="departure_time" value="afternoon">Afternoon</label>
+                  <label class="pill"><input type="radio" name="departure_time" value="evening">Evening</label>
+                </div>
+              </div>
+
+              <div class="pill-container" style="margin-top:20px;">
+                <label>Flight Mode</label>
+                <div class="pill-group">
+                  <label class="pill"><input type="radio" name="flight_mode" value="direct" checked>Direct Flight</label>
+                  <label class="pill"><input type="radio" name="flight_mode" value="one_stop">One Stop</label>
+                  <label class="pill"><input type="radio" name="flight_mode" value="two_or_more">2+ Stops</label>
+                </div>
+              </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="footer" style="margin-top:30px;">
+              <button type="reset" class="btn btn-secondary">Clear</button>
+              <button type="submit" class="btn btn-primary">Predict Price</button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>  <!-- END INPUT PANEL -->
+
+  </main>
+
+  <script>
+    // Restrict past dates
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").setAttribute("min", today);
+
+    const landingPage = document.getElementById("landing-page");
+    const formContainer = document.getElementById("form-container");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      formContainer.style.display = "none";
+    });
+
+    function startPrediction() {
+      landingPage.classList.add("hidden");
+      setTimeout(() => {
+        landingPage.style.display = "none";
+        formContainer.style.display = "block";
+        requestAnimationFrame(() => {
+          formContainer.classList.add("active");
+        });
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>

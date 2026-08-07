@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flight Price Prediction – Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="card">
+    <div class="title">✅ Prediction Complete!</div>
+
+    <!-- 1. FLIGHT DETAILS SUMMARY (Top Section) -->
+    <div class="section-title">Flight Details Summary</div>
+    <div class="details">
+      <div><strong>From:</strong> {{ source_city }}</div>
+      <div><strong>To:</strong> {{ destination_city }}</div>
+      <div><strong>Date:</strong> {{ depart_date }}</div>
+      <div><strong>Airline:</strong> {{ airline }}</div>
+      <div><strong>Class:</strong> {{ flight_class }}</div>
+      <div><strong>Departure:</strong> {{ departure_time }}</div>
+      <div><strong>Stops:</strong> {{ stops }}</div>
+      <div><strong>Mode:</strong> {{ flight_mode }}</div>
+      <div><strong>Days Left:</strong> {{ days_left }}</div>
+    </div>
+
+    <!-- 2. TWO-COLUMN LAYOUT -->
+    <div class="content-grid">
+        
+        <!-- LEFT COLUMN: Final Price (Average Historical Price removed) -->
+        <div class="final-prediction-panel">
+            <div class="price-label">Final Predicted Price</div>
+            <div class="price">₹ {{ prediction | round(2) }}</div>
+            
+            <!-- REMOVED: Average Historical Price display -->
+            
+            <button class="btn" onclick="window.location.href='/'">Start New Search</button>
+        </div>
+
+        <!-- RIGHT COLUMN: SCROLLABLE PRICE BREAKDOWN (XAI) -->
+        <div class="explanation-breakdown-panel">
+            <div class="section-title">Price Breakdown (Feature Contributions)</div>
+
+            <div class="explanation-table">
+                
+                <!-- Individual Feature Contributions -->
+                {% for item in explanation %}
+                    {% if item.contribution != 0 %}
+                        <div class="explanation-row">
+                            <div class="feature-label">
+                                {{ item.feature_display }} ({{ item.value }})
+                            </div>
+                            <div class="contrib-value 
+                                {% if item.contribution > 0 %}contrib-positive{% else %}contrib-negative{% endif %}">
+                                {% if item.contribution > 0 %}+{% endif %}
+                                ₹ {{ item.contribution | abs | round(2) }}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+  </main>
+</body>
+</html>
